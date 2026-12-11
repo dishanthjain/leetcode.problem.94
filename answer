@@ -1,0 +1,29 @@
+Code:
+
+class Solution {
+public:
+    vector<int> inorderTraversal(TreeNode* root) {
+        vector<int> ans;
+        stack<TreeNode*> st;
+        TreeNode* curr = root;
+
+        while (curr != NULL || !st.empty()) {
+            while (curr != NULL) {
+                st.push(curr);
+                curr = curr->left;
+            }
+
+            curr = st.top();
+            st.pop();
+
+            ans.push_back(curr->val);
+            curr = curr->right;
+        }
+
+        return ans;
+    }
+};
+
+Explanation:
+
+Uses a stack to perform inorder traversal iteratively. First visits the leftmost node, then processes the root and moves to the right subtree, following Left → Root → Right.
